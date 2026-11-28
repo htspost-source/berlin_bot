@@ -1,0 +1,32 @@
+name: Berlin Bot
+
+on:
+  schedule:
+    - cron: '*/30 5-22 * * *'  # каждые 30 мин с 6 до 23 по Берлину
+  workflow_dispatch:  # кнопка ручного запуска
+
+jobs:
+  post-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачать код
+        uses: actions/checkout@v4
+
+      - name: Установить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Установить библиотеки
+        run: pip install -r requirements.txt
+
+      - name: Запустить бота
+        run: python bot_cron.py
+
+      - name: Сохранить уже опубликованные
+        run: |
+          git config user.name "berlin-bot"
+          git config user.email "bot@berlin.com"
+          git add posted.txt || true
+          git commit -m "update posted" || true
+          git push || true
