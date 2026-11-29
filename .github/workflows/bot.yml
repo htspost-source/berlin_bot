@@ -21,7 +21,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Запустить бота
-        run: python bot_cron.py
+        run: Bot-Cron-Fixed.py
 
       - name: Сохранить уже опубликованные
         run: |
