@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - run: python Bot-Only-BILD-Russian.py
+      - run: python Bot-No-Preview.py
       - run: |
           git config user.name "berlin-bot"
           git config user.email "bot@berlin.com"
